@@ -52,17 +52,15 @@ html:has(.mom) body {
   text-underline-offset: 0.25em;
 }
 
-/* Cover: the same pink as the pages, with a spine down the left */
+/* Cover */
 .mom-cover {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-evenly;
   gap: 2rem;
-  padding-left: 2.75rem;
-  padding-right: 1.25rem;
+  padding-inline: 1.25rem;
   text-align: center;
-  background: linear-gradient(90deg, var(--page-edge) 1.5rem, transparent 1.5rem), var(--page);
 }
 .mom-plate {
   width: 100%;
@@ -170,9 +168,10 @@ html:has(.mom) body {
   padding: 0.25rem;
   transition: opacity 0.3s, transform 0.3s;
 }
-/* The height limit keeps the top of the second photo in view */
+/* The height limit keeps the top of the second photo in view, with room to spare
+   for browser toolbars that float over the page */
 .mom-choice .mom-photo {
-  width: min(100% - 0.75rem, 70svh * var(--ratio));
+  width: min(100% - 0.75rem, 58svh * var(--ratio));
 }
 /* Phone turned sideways: both photos side by side on one screen */
 @media (orientation: landscape) {
