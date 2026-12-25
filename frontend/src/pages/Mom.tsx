@@ -77,7 +77,7 @@ function Mom() {
           {empty && <p>There are no photos in the book yet.</p>}
           {!failed && !empty && (
             <>
-              <p>You’ll see two photos at a time. Tap the one you love more until one favorite is left.</p>
+              <p>You’ll see two photos at a time. Tap the better photo until one favorite is left.</p>
               <button type="button" className="mom-button" disabled={!game} onClick={() => setOpen(true)}>
                 {game?.picks.length ? 'Keep going' : 'Open the book'}
               </button>
@@ -98,7 +98,7 @@ function Mom() {
       <main className="mom mom-game">
         {head}
         <header>
-          <h1>Which do you love more?</h1>
+          <h1>Which do you like better?</h1>
           <progress value={game.picks.length} max={total} aria-label="Progress to your favorite" />
         </header>
         <MemoryMatch
@@ -122,7 +122,7 @@ function Mom() {
     return (
       <main className="mom mom-album">
         {head}
-        <h1>Your favorites, in order</h1>
+        <h1>Your favorites</h1>
         <ol className="mom-ranking">
           {ranking.map((id, i) => (
             <li key={id}>
@@ -146,12 +146,12 @@ function Mom() {
       <div className="mom-favorite">
         <MemoryPhoto memory={byId.get(ranking[0])!} alt="Your favorite memory" />
       </div>
-      <p className="mom-love">I love you, Mom.</p>
+      <p className="mom-love">I love you Mom ❤️</p>
       <div className="mom-actions">
         {ranking.length > 1 && (
           <>
             <button type="button" className="mom-button" onClick={() => setSearchParams({ view: 'results' })}>
-              See the results
+              See the order
             </button>
             <button type="button" className="mom-link" onClick={startOver}>Play again</button>
             <button type="button" className="mom-link" onClick={undo}>Undo last pick</button>
