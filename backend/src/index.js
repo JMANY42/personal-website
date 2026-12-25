@@ -10,6 +10,7 @@ import slideRoutes from './routes/slideRoutes.js';
 import downloadRoutes from './routes/downloadRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
 import canvasRoutes from './routes/canvasRoutes.js';
+import momRoutes from './routes/momRoutes.js';
 dotenv.config();
 
 const app = express();
@@ -58,6 +59,7 @@ app.use("/api/slides", slideRoutes);
 app.use("/api/downloads",downloadRoutes);
 app.use("/api/contact",contactRoutes);
 app.use("/api/canvas", canvasRoutes(broadcast));
+app.use("/api/mom", momRoutes);
 
 server.listen(parseInt(PORT, 10), () => {
   console.log('Server running at ',PORT, '/');

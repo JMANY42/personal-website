@@ -27,3 +27,7 @@ dist-ssr
 
 # keep database seperate between environemnts
 canvas.db*
+
+# family photos for /mom stay off GitHub
+src/files/mom/*
+!src/files/mom/.gitkeep
