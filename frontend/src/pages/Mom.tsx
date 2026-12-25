@@ -45,6 +45,7 @@ function Mom() {
   const update = (next: Game) => {
     setGame(next);
     saveGame(next);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const closeResults = () => setSearchParams({}, { replace: true });
@@ -53,7 +54,6 @@ function Mom() {
     if (!game) return;
     closeResults();
     update(newGame(game.order));
-    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const head = (

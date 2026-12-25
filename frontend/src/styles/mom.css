@@ -52,40 +52,30 @@ html:has(.mom) body {
   text-underline-offset: 0.25em;
 }
 
-/* Cover: cloth binding with a spine down the left */
+/* Cover: the same pink as the pages, with a spine down the left */
 .mom-cover {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-evenly;
   gap: 2rem;
-  padding-left: 3.25rem;
-  padding-right: 1.75rem;
+  padding-left: 2.75rem;
+  padding-right: 1.25rem;
   text-align: center;
-  background:
-    linear-gradient(90deg, var(--cloth-dark) 1.5rem, #8b2349 1.5rem, #8b2349 1.625rem, transparent 1.625rem),
-    var(--cloth);
-  color: #fff;
+  background: linear-gradient(90deg, var(--page-edge) 1.5rem, transparent 1.5rem), var(--page);
 }
 .mom-plate {
   width: 100%;
   max-width: 22rem;
   padding: 3rem 1.25rem;
   border-radius: 0.25rem;
-  background: var(--page);
-  color: var(--ink);
+  background: var(--print);
   outline: 1px solid var(--cloth);
   outline-offset: -0.625rem;
 }
 .mom-plate h1 { font-size: 3rem; margin-bottom: 0.5rem; }
 .mom-cover-action { max-width: 20rem; }
-.mom-cover-action .mom-button {
-  margin-top: 1.5rem;
-  background: var(--page);
-  color: var(--ink);
-}
-.mom-cover-action .mom-button:active { background: var(--page-edge); }
-.mom-cover :focus-visible { outline-color: #fff; }
+.mom-cover-action .mom-button { margin-top: 1.5rem; }
 
 /* A print held by four photo corners */
 .mom-photo {
@@ -131,13 +121,14 @@ html:has(.mom) body {
   text-align: center;
 }
 
-/* The match fills exactly one screen, whatever shape the photos are */
+/* Photos fill the width of the phone, and the page scrolls if they are tall */
 .mom-game {
-  height: 100dvh;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1rem;
+  padding-inline: 0.5rem;
 }
+.mom-game footer { padding-inline: 0.5rem; }
 .mom-game header { text-align: center; }
 .mom-game progress {
   display: block;
@@ -166,28 +157,36 @@ html:has(.mom) body {
 
 .mom-match {
   flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem;
-}
-@media (orientation: landscape) {
-  .mom-match {
-    grid-template-rows: minmax(0, 1fr);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
 }
 .mom-choice {
   position: relative;
-  container-type: size;
   display: grid;
   place-items: center;
   min-width: 0;
+  padding: 0.25rem;
   transition: opacity 0.3s, transform 0.3s;
 }
-/* Largest size that fits the slot, leaving room for the corners */
+/* The height limit keeps the top of the second photo in view */
 .mom-choice .mom-photo {
-  width: min(100cqw - 1.5rem, (100cqh - 1.5rem) * var(--ratio));
+  width: min(100% - 0.75rem, 70svh * var(--ratio));
+}
+/* Phone turned sideways: both photos side by side on one screen */
+@media (orientation: landscape) {
+  .mom-game { height: 100dvh; }
+  .mom-match {
+    min-height: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mom-choice { container-type: size; }
+  .mom-choice .mom-photo {
+    width: min(100cqw - 1.5rem, (100cqh - 1.5rem) * var(--ratio));
+  }
 }
 .mom-choice.is-winner { transform: scale(1.03); }
 .mom-choice.is-loser { opacity: 0.25; transform: scale(0.96); }
