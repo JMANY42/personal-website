@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import '@fontsource/delius';
 import '../styles/mom.css';
 import type { Memory } from '../types/memory.ts';
@@ -13,6 +14,9 @@ function Mom() {
   const [failed, setFailed] = useState(false);
   const [game, setGame] = useState<Game | null>(null);
   const [open, setOpen] = useState(false);
+  // Kept in the URL so the phone's back button returns to the winner
+  const [searchParams, setSearchParams] = useSearchParams();
+  const showResults = searchParams.get('view') === 'results';
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -32,6 +36,10 @@ function Mom() {
       .catch(() => setFailed(true));
   }, []);
 
+  useEffect(() => {
+    if (showResults) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [showResults]);
+
   const byId = useMemo(() => new Map(memories?.map((m) => [m.id, m])), [memories]);
 
   const update = (next: Game) => {
@@ -39,8 +47,11 @@ function Mom() {
     saveGame(next);
   };
 
+  const closeResults = () => setSearchParams({}, { replace: true });
+
   const startOver = () => {
     if (!game) return;
+    closeResults();
     update(newGame(game.order));
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
@@ -105,29 +116,48 @@ function Mom() {
     );
   }
 
-  const [favorite, ...others] = standing.ranking;
+  const { ranking } = standing;
+
+  if (showResults) {
+    return (
+      <main className="mom mom-album">
+        {head}
+        <h1>Your favorites, in order</h1>
+        <ol className="mom-ranking">
+          {ranking.map((id, i) => (
+            <li key={id}>
+              <span className="mom-rank">{i + 1}</span>
+              <MemoryPhoto memory={byId.get(id)!} alt={`Your number ${i + 1} memory`} lazy />
+            </li>
+          ))}
+        </ol>
+        <div className="mom-actions">
+          <button type="button" className="mom-button" onClick={startOver}>Play again</button>
+          <button type="button" className="mom-link" onClick={closeResults}>Back to your favorite</button>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className="mom mom-album">
       {head}
       <h1>Your favorite memory</h1>
       <div className="mom-favorite">
-        <MemoryPhoto memory={byId.get(favorite)!} alt="Your favorite memory" />
+        <MemoryPhoto memory={byId.get(ranking[0])!} alt="Your favorite memory" />
       </div>
       <p className="mom-love">I love you, Mom.</p>
       <div className="mom-actions">
-        <button type="button" className="mom-button" onClick={startOver}>Play again</button>
-        {game.picks.length > 0 && (
-          <button type="button" className="mom-link" onClick={undo}>Undo last pick</button>
+        {ranking.length > 1 && (
+          <>
+            <button type="button" className="mom-button" onClick={() => setSearchParams({ view: 'results' })}>
+              See the results
+            </button>
+            <button type="button" className="mom-link" onClick={startOver}>Play again</button>
+            <button type="button" className="mom-link" onClick={undo}>Undo last pick</button>
+          </>
         )}
       </div>
-      {others.length > 0 && (
-        <section>
-          <h2>The rest of the book</h2>
-          {others.map((id) => (
-            <MemoryPhoto key={id} memory={byId.get(id)!} alt="A favorite memory" lazy />
-          ))}
-        </section>
-      )}
     </main>
   );
 }

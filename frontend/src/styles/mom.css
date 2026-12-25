@@ -206,7 +206,7 @@ html:has(.mom) body {
 /* The end of the book */
 .mom-album { text-align: center; padding-top: 2rem; padding-bottom: 3rem; }
 .mom-favorite .mom-photo,
-.mom-album section .mom-photo {
+.mom-ranking .mom-photo {
   max-width: calc(100% - 0.75rem);
   margin-inline: auto;
 }
@@ -214,13 +214,21 @@ html:has(.mom) body {
 .mom-favorite .mom-photo { width: min(100%, 36rem, 62dvh * var(--ratio)); }
 .mom-love { font-size: 1.375rem; margin-bottom: 1.25rem; }
 .mom-actions { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
-.mom-album section {
+.mom-ranking {
   display: grid;
-  gap: 2.25rem;
-  margin-top: 3rem;
+  gap: 2rem;
+  margin: 1.5rem 0 3rem;
   padding: 0 0.625rem;
 }
-.mom-album section .mom-photo { width: min(100%, 30rem, 70dvh * var(--ratio)); }
+.mom-rank {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-family: 'Delius', cursive;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.mom-ranking li:first-child .mom-rank { font-size: 3rem; }
+.mom-ranking .mom-photo { width: min(100%, 30rem, 70dvh * var(--ratio)); }
 
 @keyframes mom-waiting { to { background: #f5bfce; } }
 @keyframes mom-pop { from { opacity: 0; transform: scale(0.3); } }
