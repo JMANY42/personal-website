@@ -154,7 +154,7 @@ html:has(.mom) body {
 }
 
 .mom-match {
-  flex: 1;
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -162,29 +162,42 @@ html:has(.mom) body {
 }
 .mom-choice {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: block;
+  flex: none;
+  width: 100%;
   min-width: 0;
   padding: 0.25rem;
   transition: opacity 0.3s, transform 0.3s;
 }
 /* The height limit keeps the top of the second photo in view, with room to spare
-   for browser toolbars that float over the page */
+   for browser toolbars that float over the page. Both sides are set explicitly,
+   without percentages, because Safari can reserve too little height for a tall
+   photo otherwise and let it overlap the one above. 2.25rem is the page padding,
+   button padding and photo border. */
 .mom-choice .mom-photo {
-  width: min(100% - 0.75rem, 58svh * var(--ratio));
+  --width: min(100vw - 2.25rem, 58svh * var(--ratio));
+  width: var(--width);
+  height: calc(var(--width) / var(--ratio));
+  aspect-ratio: auto;
+  margin-inline: auto;
 }
 /* Phone turned sideways: both photos side by side on one screen */
 @media (orientation: landscape) {
   .mom-game { height: 100dvh; }
   .mom-match {
+    flex: 1;
     min-height: 0;
     display: grid;
     grid-template-rows: minmax(0, 1fr);
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .mom-choice { container-type: size; }
+  .mom-choice {
+    container-type: size;
+    display: grid;
+    place-items: center;
+  }
   .mom-choice .mom-photo {
-    width: min(100cqw - 1.5rem, (100cqh - 1.5rem) * var(--ratio));
+    --width: min(100cqw - 1.5rem, (100cqh - 1.5rem) * var(--ratio));
   }
 }
 .mom-choice.is-winner { transform: scale(1.03); }
